@@ -1,0 +1,23 @@
+{
+  "note": "Real postings read from the Greenhouse public API on 2026-12-17 (title, location, first_published). Used as a regression set for the match agent.",
+  "now": "2026-12-17T18:00:00Z",
+  "jobs": [
+    ["databricks", "AI Sales Director", "San Francisco, California; United States; West Coast - United States", "2026-10-30T13:57:31-04:00"],
+    ["databricks", "Applied AI Architect", "United States", "2026-11-06T12:57:55-05:00"],
+    ["databricks", "Delivery Solutions Architect", "Berlin, Germany; Munich, Germany", "2026-12-11T04:48:25-05:00"],
+    ["databricks", "Delivery Solutions Architect - Financial Services", "Georgia; Illinois; Massachusetts; New York; North Carolina; Washington, D.C.", "2026-09-29T11:48:06-04:00"],
+    ["databricks", "Delivery Solutions Architect - Startups & Emerging Enterprise", "Remote - California; Remote - Colorado; Remote - Illinois", "2026-07-15T11:53:36-04:00"],
+    ["databricks", "Lead Solutions Architect - Generative AI (EMEA Emerging DNB)", "Remote - Sweden", "2026-10-15T14:25:33-04:00"],
+    ["databricks", "Product Finance Director, AI Products & GPU Investment Strategy", "Mountain View, California; San Francisco, California; Seattle, Washington", "2026-10-15T16:23:47-04:00"],
+    ["databricks", "Principal Campaign Marketing Manager, Integrated Campaigns", "United States", "2026-11-18T21:35:59-05:00"],
+    ["databricks", "Manager, Delivery Solutions Architect - Financial Services", "Illinois; Massachusetts; New York; Texas", "2026-12-03T11:45:14-05:00"],
+    ["anthropic", "Applied AI Architect", "Tokyo, Japan", "2026-12-14T05:40:26-05:00"],
+    ["anthropic", "Applied AI Architect, Public Sector (State & Local Government)", "Boston, MA; New York City, NY; Remote-Friendly (Travel Required), United States; San Francisco, CA; Seattle, WA; Washington, DC", "2026-11-03T15:24:13-05:00"],
+    ["anthropic", "Applied AI Architect, Technology Partnerships", "San Francisco, CA | New York City, NY", "2026-11-23T15:50:45-05:00"],
+    ["anthropic", "Applied AI Architect, Industries", "New York City, NY; San Francisco, CA | New York City, NY | Seattle, WA", "2024-12-20T13:52:24-05:00"],
+    ["anthropic", "Area Lead, Data Center Security (Texas West)", "Lubbock, Texas", "2026-12-09T13:17:40-05:00"],
+    ["anthropic", "Data Center Energy Lead", "Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York City, NY", "2026-11-03T17:25:34-05:00"],
+    ["anthropic", "Field Executive Architect", "San Francisco, CA | New York City, NY", "2026-09-29T12:24:34-04:00"],
+    ["anthropic", "Manager, Applied AI Architects Startups EMEA (New Business)", "Dublin, IE", "2026-12-17T07:45:29-05:00"]
+  ]
+}
