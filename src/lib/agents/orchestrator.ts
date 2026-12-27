@@ -21,7 +21,7 @@ import { linkedInSearchLinks } from "./linkedin";
 import { dedupe, scoreJob } from "./match";
 import { plan as makePlan } from "./planner";
 import { ATS_AGENTS } from "./sources";
-import { roleWords } from "../roles";
+import { isSeniorityWord, roleWords } from "../roles";
 
 const MAX_RESULTS = 150;
 const ENRICH_TOP = 12; // fetch full descriptions for the best list-only matches (Workday) so skills can be compared
@@ -30,7 +30,7 @@ const LABEL: Record<Ats, string> = { greenhouse: "Greenhouse agent", lever: "Lev
 
 /** Search queries for search-based boards (Workday): the distinctive words of the target roles. */
 export function workdayQueries(roles: string[]): string[] {
-  const words = roles.flatMap(roleWords).filter((w) => !/^(director|head|senior|lead|principal|staff|manager|vice|president|chief)$/.test(w));
+  const words = roles.flatMap(roleWords).filter((w) => !isSeniorityWord(w));
   const counts = new Map<string, number>();
   for (const w of words) counts.set(w, (counts.get(w) || 0) + 1);
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([w]) => (w === "machine" ? "machine learning" : w)).filter((w) => w !== "learning").slice(0, 4);

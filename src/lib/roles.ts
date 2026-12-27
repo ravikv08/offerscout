@@ -5,6 +5,17 @@ import { normTitle } from "./text";
 const STOP = new Set(["of", "and", "the", "for", "in", "a", "an", "to", "&"]);
 const SYN: Record<string, string> = { ml: "machine learning", ai: "ai", genai: "generative ai", eng: "engineering", mgr: "manager", vp: "vice president" };
 
+/**
+ * Words that say how senior a role is, not what it is about. They make a title match (a Director
+ * job really is for a director) but ruin a keyword search: searching a company for "manager" finds
+ * every manager it has, not the team you want.
+ */
+const SENIORITY = /^(director|head|senior|junior|lead|principal|staff|manager|management|vice|president|chief|associate|sr|jr)$/;
+export const isSeniorityWord = (w: string) => SENIORITY.test(w);
+
+/** The words of a role that describe the work itself: "Manager of Applied AI" -> applied, ai. */
+export const subjectWords = (role: string) => roleWords(role).filter((w) => !isSeniorityWord(w) && w.length > 2);
+
 /** Significant words of a role, with synonyms expanded ("Head of AI" -> head, ai). */
 export function roleWords(role: string): string[] {
   return normTitle(role)
