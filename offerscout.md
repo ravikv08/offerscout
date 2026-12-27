@@ -16,19 +16,35 @@ Every LLM agent writes to a zod schema, and code — not the prompt — enforces
 - Negotiate strips every numeric target when there is no posted range and no numbers from you, rather than inventing a market rate. It never values equity.
 - Outreach enforces each surface's limit (300 characters for a connection note, 60 for an InMail subject) because a draft that gets truncated is a wasted Premium credit.
 
-## Status (2026-12-26)
-- 76 unit/regression tests pass (incl. real Greenhouse postings), typecheck and production build pass.
-- Live run in a real browser against real boards: 51 careers boards, 9,761 postings read, 6.6s, 10 matches at minScore 60 — top was OpenAI "Global Head of AI Transformation Academy" at 84 ($347K–$405K, 3 days old).
-- The LinkedIn people searches and the tracker work with no AI key; tailoring, interview prep and offer help need one.
-- No SoleilRise naming anywhere in either repo's code.
-- Not yet done: deployment (so no cron, no live LLM run). The local dev server reports `ai: false` because no AI Gateway key is set locally.
+## Status (2026-12-27)
+- **Deployed and public: https://offerscout-ivory.vercel.app** (Vercel project `offerscout`, Hobby, auto-deploys from `main`).
+- 80 unit/regression tests pass, typecheck and production build pass, CI green on GitHub.
+- The repo is public and MIT licensed; the predecessor repo (`soleilrise-job-copilot`) is private.
+- Verified on the deployed app, not just locally: 51 boards, 10,430 postings read, 18.9s, 12 matches at minScore 60 — top OpenAI "Global Head of AI Transformation Academy" at 84.
+- AI Gateway spend is capped at $10/month, scoped to this project, alerts at 50/75/100%.
+- **AI features are blocked on one account step**: the Gateway returns
+  `403 customer_verification_required` — "add a credit card to use free AI Gateway
+  credit". OIDC auth itself works. Until a card is on file, tailoring, interview prep
+  and offer help return 503 and the UI says so; search, scoring, the LinkedIn people
+  searches and the tracker all work.
 
 ## Known gaps
-- **7 of 9 Workday boards didn't answer** on the live run. Workday's search endpoint is the least reliable of the four; worth re-checking the host list.
+- ~~7 of 9 Workday boards didn't answer~~ — **wrong diagnosis, corrected.** That was
+  the local network, not the boards. From Vercel, Workday returned 24 matches with all
+  9 boards answering. Judge board health from the deployed app or the weekly Board
+  health workflow, never from a laptop.
 - The catalog is 51 boards. Widening it is the single highest-leverage change to match volume.
-- Nothing persists server-side: the cron route scouts and throws the result away until there's a store.
+- Nothing persists server-side: the cron route scouts and throws the result away until
+  there's a store. `CRON_SECRET` is deliberately unset, so the daily cron 401s and
+  cannot spend anything until there are saved searches to run.
+- Preview deployments have no model ids, on purpose: a contributor's PR preview should
+  not be able to spend the project's model budget.
 
 ## Next
-1. Import into Vercel, set OFFERSCOUT_MODEL_FAST / OFFERSCOUT_MODEL_SMART, add Firewall rate limits and an AI Gateway budget.
-2. Run `npm run e2e` and a live tailoring pass on the preview URL.
-3. Phase 2 for 24/7: sign-in + DB for saved searches, seen jobs and the tracker; daily email digest; then a durable per-user workflow with approval before anything is sent.
+1. Add a card to the Vercel account to unlock AI Gateway free credit, then re-test a
+   live tailoring pass. Nothing else blocks the AI features.
+2. Watch the $10 cap during the first round of real feedback; the app's own per-IP
+   limiter does not hold across serverless invocations, and Hobby has no custom
+   Firewall rate-limit rules, so the budget is the only hard stop.
+3. Phase 2 for 24/7: sign-in + DB for saved searches, seen jobs and the tracker; daily
+   email digest; then a durable per-user workflow with approval before anything is sent.
