@@ -1,6 +1,6 @@
 /**
  * Tailor agent: rewrites one resume for one posting with minimal, truthful edits, scores the fit before and after,
- * and lists gaps and questions. Prompt rules carried over from SoleilRise, which was tested on real applications.
+ * and lists gaps and questions. Prompt rules carried over from the previous version, which was tested on real applications.
  * After the model answers, code checks the guardrails (no new numbers, no banned buzzwords, companies/titles/dates
  * untouched) and reports anything it had to undo.
  */
@@ -84,7 +84,7 @@ export function resumeText(r: Resume): string {
 
 const avg = (a: { before: number; after: number }[], k: "before" | "after") => (a.length ? a.reduce((s, x) => s + (Number(x[k]) || 0), 0) / a.length : 0);
 
-/** Same weights as the SoleilRise scorer: required 40, preferred 15, keywords 15, seniority 15, domain 10, logistics 5. */
+/** Same weights as the original scorer: required 40, preferred 15, keywords 15, seniority 15, domain 10, logistics 5. */
 export function fitScore(o: TailorOutput, which: "before" | "after", kwRatio: number): number {
   const total = 40 * avg(o.must, which) + 15 * avg(o.pref, which) + 15 * kwRatio + Math.min(15, o.seniority[which] || 0) + Math.min(10, o.domain[which] || 0) + Math.min(5, o.logistics.score || 0);
   return Math.round(Math.max(0, Math.min(100, total)));

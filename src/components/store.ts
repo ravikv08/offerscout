@@ -34,3 +34,14 @@ export function ago(iso: string | null): string {
   const d = Math.round(h / 24);
   return d === 1 ? "yesterday" : `${d} days ago`;
 }
+
+/** Like `ago`, but for something the user did rather than something a board published. */
+export function since(iso: string | null): string {
+  if (!iso) return "never";
+  const h = (Date.now() - Date.parse(iso)) / 36e5;
+  if (!Number.isFinite(h)) return "never";
+  if (h < 1) return "just now";
+  if (h < 24) return `${Math.round(h)}h ago`;
+  const d = Math.round(h / 24);
+  return d === 1 ? "yesterday" : `${d} days ago`;
+}
