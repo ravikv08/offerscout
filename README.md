@@ -1,5 +1,7 @@
 # OfferScout — your AI job scout
 
+[![Tests](https://github.com/ravikv08/offerscout/actions/workflows/tests.yml/badge.svg)](https://github.com/ravikv08/offerscout/actions/workflows/tests.yml)
+
 OfferScout finds fresh roles that fit you, scores each one against your resume, tailors your resume truthfully for the jobs you pick — then helps you with everything after you apply: who to contact, what the interview will ask, and how to counter the offer.
 
 - **Finds roles at the source.** Specialist agents read company careers boards directly (Greenhouse, Lever, Ashby, Workday): 51 companies across AI labs, fintech, data platforms and big tech.
@@ -100,6 +102,17 @@ The orchestrator is a plain async generator (`runScout`) with no UI dependency, 
 2. **Next:** sign-in + database (saved searches, seen jobs, applications per user), and an email digest of new matches.
 3. **Then:** durable workflow per user (Vercel Workflow) that re-scouts on a schedule, tailors new top matches automatically, and waits for your approval before anything is sent.
 
-## Adding a company
+## Contributing
 
-Add one line to `src/lib/companies.ts` with its ATS and board token, then run `npm run e2e` to confirm the board answers.
+The most useful contribution is a careers board. `src/lib/companies.ts` is one
+line per company (ATS + board token); add yours and run `npm run e2e` to confirm
+the board answers. Board health also runs weekly in CI, because these are
+third-party APIs that change without notice.
+
+If you change an agent, the test for it must cover the guardrail, not just the
+happy path — the point of `src/lib/agents/truth.ts` is that a prompt can be
+talked out of a rule and a function cannot.
+
+## License
+
+[MIT](LICENSE) © 2026 Ravi Vadla

@@ -1,0 +1,31 @@
+# The 51 careers boards in src/lib/companies.ts are third-party APIs that change
+# without telling us: a company switches ATS, renames its board token, or its
+# host stops answering. When that happens the app quietly returns fewer jobs
+# instead of failing, so nothing surfaces it. This run checks the boards still
+# answer, weekly and on demand, and is deliberately kept out of the PR checks --
+# a contributor's PR should not fail because Workday had a bad morning.
+name: Board health
+
+on:
+  schedule:
+    - cron: "0 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  boards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Live board checks
+        run: npm run e2e

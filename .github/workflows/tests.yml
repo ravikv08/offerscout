@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # No env vars: nothing here reaches the network or the model. The model
+      # layer resolves lazily, so a build without AI_GATEWAY_API_KEY is exactly
+      # what a contributor without one gets.
+      - name: Unit and regression tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
