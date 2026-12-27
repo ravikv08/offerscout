@@ -32,7 +32,8 @@ export function shortCompany(name: string): string {
   return name.replace(/\s*[,|]?\s*\b(inc|llc|ltd|corp|corporation|co|gmbh|plc|sa|ag|pbc)\b\.?\s*$/i, "").trim() || name;
 }
 
-const peopleSearch = (query: string, degrees?: string[]) => {
+/** Shared with the employer directory, so LinkedIn search URLs are built in exactly one place. */
+export const peopleSearch = (query: string, degrees?: string[]) => {
   const p = new URLSearchParams({ keywords: query });
   if (degrees?.length) p.set("network", JSON.stringify(degrees));
   return `https://www.linkedin.com/search/results/people/?${p}`;

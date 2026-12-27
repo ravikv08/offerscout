@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Applications } from "@/components/Applications";
+import { Employers } from "@/components/Employers";
 import { Interview } from "@/components/Interview";
 import { JobLink } from "@/components/JobLink";
 import { Negotiate } from "@/components/Negotiate";
@@ -12,7 +13,7 @@ import { Tailor } from "@/components/Tailor";
 import { type TrackedApplication, trackJob } from "@/lib/applications";
 import type { Job, Resume } from "@/lib/types";
 
-type Tab = "scout" | "link" | "resume" | "tailor" | "interview" | "outreach" | "offer" | "tracker";
+type Tab = "scout" | "link" | "resume" | "tailor" | "interview" | "outreach" | "offer" | "employers" | "tracker";
 
 /** Tabs that act on the job you picked, so they stay disabled until there is one. */
 const NEEDS_JOB: Tab[] = ["tailor", "interview", "outreach", "offer"];
@@ -24,6 +25,7 @@ export default function Home() {
   const [facts, setFacts] = useLocal("facts", "");
   const [job, setJob] = useLocal<Job | null>("job", null);
   const [apps, setApps] = useLocal<TrackedApplication[]>("applications", []);
+  const [watch, setWatch] = useLocal<string[]>("watch", []);
   const [ai, setAi] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -48,6 +50,7 @@ export default function Home() {
     ["interview", "Interview"],
     ["outreach", "Outreach"],
     ["offer", "Offer"],
+    ["employers", watch.length ? `Employers (${watch.length})` : "Employers"],
     ["tracker", apps.length ? `My Applications (${apps.length})` : "My Applications"],
   ];
 
@@ -97,6 +100,7 @@ export default function Home() {
         {tab === "interview" && job && <Interview key={job.id} job={job} resume={resume} facts={facts} goToResume={goToResume} />}
         {tab === "outreach" && job && <Outreach key={job.id} job={job} resume={resume} facts={facts} />}
         {tab === "offer" && job && <Negotiate key={job.id} job={job} resume={resume} goToResume={goToResume} />}
+        {tab === "employers" && <Employers apps={apps} watch={watch} setWatch={setWatch} />}
         {tab === "tracker" && <Applications list={apps} setList={setApps} />}
 
         <footer>OfferScout reads public job boards (Greenhouse, Lever, Ashby, Workday). Your resume and your tracker stay in your browser. Always review anything here before you send it.</footer>

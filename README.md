@@ -10,6 +10,7 @@ OfferScout finds fresh roles that fit you, scores each one against your resume, 
 - **Finds the people, not just the posting.** Three LinkedIn searches per job — the hiring lead, the recruiter for that team, and a first-degree connection who can refer you — with a draft for each surface that fits its real limit.
 - **Prepares you for the room.** The interview agent maps the loop and builds STAR stories from your own bullets. A story whose figures aren't in your resume is dropped before you see it, and it tells you which.
 - **Counters the offer with numbers you can defend.** Anchor, target and walk-away from the posted range and the figures you enter. With neither, it says so instead of inventing a market rate.
+- **Keeps a directory of who you're aiming at.** Every searched employer with its industry and stage, a five-a-day slate mixing established with still-growing, your own list and your own notes, and a live count of what you've applied to there — pulled from your tracker, not asserted.
 - **Tracks what you've applied to.** Stages, response and interview rates measured over every application that ever reached a stage, and a "do these today" list for anything gone quiet.
 - **Private by default.** Your resume and your tracker stay in your browser. The server reads the resume to score and tailor, and stores nothing.
 
@@ -42,6 +43,7 @@ Greenhouse  Lever      Ashby      Workday      LinkedIn
         ▼       + per-surface      your STAR      levers ·
       .docx        drafts          stories      counter email
 
+                    Employers (directory · today's 5 · your notes)
                     Tracker (stages · funnel · nudges, in your browser)
 ```
 
@@ -63,6 +65,7 @@ Why this shape: an orchestrator-worker (supervisor) pattern where it pays off �
 | Negotiate agent | `src/lib/agents/negotiate.ts` | yes |
 | Shared grounding check | `src/lib/agents/truth.ts` | no |
 | Application tracker | `src/lib/applications.ts` | no |
+| Employer directory | `src/lib/employers.ts` | no |
 | Company registry | `src/lib/companies.ts` | — |
 | Model layer | `src/lib/llm.ts` (Vercel AI SDK + AI Gateway) | — |
 
@@ -76,7 +79,7 @@ cp .env.example .env.local      # optional: add AI_GATEWAY_API_KEY and model ids
 npm run dev                     # http://localhost:3000
 ```
 
-Without an AI key, search, scoring, job links (known boards), the LinkedIn people searches, the tracker and .docx export all work; goal planning, resume structuring, tailoring, interview prep and offer help are switched off with a clear message.
+Without an AI key, search, scoring, job links (known boards), the LinkedIn people searches, the employer directory, the tracker and .docx export all work; goal planning, resume structuring, tailoring, interview prep and offer help are switched off with a clear message.
 
 ## Tests
 

@@ -18,7 +18,7 @@ Every LLM agent writes to a zod schema, and code — not the prompt — enforces
 
 ## Status (2026-12-27)
 - **Deployed and public: https://offerscout-ivory.vercel.app** (Vercel project `offerscout`, Hobby, auto-deploys from `main`).
-- 80 unit/regression tests pass, typecheck and production build pass, CI green on GitHub.
+- 102 unit/regression tests pass, typecheck and production build pass, CI green on GitHub.
 - The repo is public and MIT licensed; the predecessor repo (`soleilrise-job-copilot`) is private.
 - Verified on the deployed app, not just locally: 51 boards, 10,430 postings read, 18.9s, 12 matches at minScore 60 — top OpenAI "Global Head of AI Transformation Academy" at 84.
 - AI Gateway spend is capped at $10/month, scoped to this project, alerts at 50/75/100%.
