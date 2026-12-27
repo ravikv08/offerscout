@@ -172,8 +172,18 @@ export function Scout({ resumeText, onTailor }: Props) {
           )}
           {!jobs.length && <div className="card muted">No roles matched. Widen the posted window, lower the minimum score, or add more roles.</div>}
           {jobs.map((j) => (
-            <article className="card job" key={j.id}>
-              <div className={`score ${j.score >= 80 ? "good" : j.score >= 65 ? "mid" : "low"}`} aria-label={`Fit score ${j.score}`}>{j.score}</div>
+            <article className={`card job ${j.score >= 80 ? "good" : j.score >= 65 ? "mid" : "low"}`} key={j.id}>
+              {/* The artifact's score ring: the conic-gradient fills to the score, so the
+                  number and the arc say the same thing and a weak match reads as weak
+                  before you have read anything. */}
+              <div
+                className={`ring ${j.score >= 80 ? "good" : j.score >= 65 ? "mid" : "low"}`}
+                style={{ ["--p" as string]: j.score }}
+                role="img"
+                aria-label={`Fit score ${j.score} out of 100`}
+              >
+                <div><b>{j.score}</b><small>FIT</small></div>
+              </div>
               <div>
                 <h3>{j.title}</h3>
                 <div className="meta">{j.company} · {j.location || "Location not listed"} · {ago(j.postedAt)}{j.salary ? ` · ${j.salary}` : ""}</div>
